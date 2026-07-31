@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            resize: none;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .info {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+
+        .warning {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Character Counter</h2>
+
+        <p>Maximum 200 Characters</p>
+
+        <textarea id="message" maxlength="200" placeholder="Type your message..."></textarea>
+
+        <div class="info">
+
+            <span id="count">0 / 200</span>
+
+            <span id="remaining">200 Remaining</span>
+
+        </div>
+
+        <p class="warning" id="warning"></p>
+
+    </div>
+
+    <script>
+
+        const textarea = document.getElementById("message");
+
+        const count = document.getElementById("count");
+
+        const remaining = document.getElementById("remaining");
+
+        const warning = document.getElementById("warning");
+
+        const maxcount = 200;
+
+        textarea.addEventListener("input", function () {
+
+            let length = textarea.value.length;
+
+            count.textContent = length + " / " + maxcount;
+
+            remaining.textContent = (maxcount - length) + " Remaining";
+
+            if (length === maxcount) {
+
+                warning.textContent = "Maximum character limit reached.";
+
+            }
+            else {
+
+                warning.textContent = "";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
